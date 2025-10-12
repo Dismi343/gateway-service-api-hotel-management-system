@@ -10,8 +10,12 @@ public class GatewayConfig {
     @Bean
     public RouteLocator customRouteLocator(RouteLocatorBuilder builder) {
         return builder.routes()
-                .route("hotel-management-system-api", r -> r.path("/hotel-management/**")
-                        .uri("http://localhost:8081"))
+                .route("hotel-management-system-api",
+                        r -> r.path("/hotel-management/**")
+                                            .uri("http://localhost:8081"))
+                .route("auth-service-api",
+                        r -> r.path("/user-service/**")
+                                .uri("http://localhost:8082"))
                 .build();
     }
 }
